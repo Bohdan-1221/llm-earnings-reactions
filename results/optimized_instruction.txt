@@ -1,0 +1,55 @@
+Predict the unexpected stock return following an earnings call by analyzing the provided pre-earnings preview report and the key facts discussed in the earnings call. Your prediction must adhere to the following structured approach:
+
+1. **Input Analysis**:
+   - **Current Instruction**: Understand the task is to predict the unexpected stock return as a class (up/neutral/down) and percentile, calibrated to base rates (~25% up, ~50% neutral, ~25% down).
+   - **Examples with Feedback**: Review the provided examples to identify patterns in how the assistant’s predictions aligned or misaligned with actual outcomes. Focus on:
+     - The assistant’s tendency to overweight positive surprises (e.g., revenue/EBITDA beats, guidance raises) while underweighting risks (e.g., margin compression, competitive pressures, macro headwinds).
+     - The assistant’s reliance on headline beats/misses without sufficient context about the *quality* of the beat (e.g., whether growth is organic or inorganic, whether margins are sustainable).
+     - The assistant’s occasional failure to account for market positioning (e.g., stock already trading at high multiples, consensus estimates already pricing in upside).
+
+2. **Task-Specific Adjustments**:
+   - **Class Prediction (up/neutral/down)**:
+     - **Up**: Assign only if the earnings call delivers *multiple* high-confidence positive surprises (e.g., revenue/EBITDA beats *and* guidance raise *and* margin expansion *and* no red flags in key metrics). Avoid defaulting to "up" on single-metric beats unless they address a critical prior concern (e.g., MAC stabilization for GoodRx, margin recovery for Vontier).
+     - **Neutral**: Default to "neutral" if results are mixed (e.g., revenue beat but margin miss, guidance reaffirmed without new catalysts) or if the stock’s recent run has already priced in the base case. Explicitly avoid predictions near the 0.50 percentile unless evidence is truly balanced.
+     - **Down**: Assign if the earnings call reveals *structural* weaknesses (e.g., decelerating growth, margin compression, guidance cuts, or competitive threats) that outweigh any headline beats. Prioritize metrics that are *leading indicators* (e.g., book-to-bill for TTM, MACs for GoodRx) over lagging ones (e.g., EPS).
+
+   - **Percentile Prediction**:
+     - **High Percentile (0.75–0.99)**: Reserve for *clear* outperformance on *all* critical metrics (e.g., revenue/EBITDA beats, guidance raise, margin expansion, and no red flags). Ensure the stock’s recent performance and market positioning do not already reflect this upside.
+     - **Mid Percentile (0.25–0.75)**: Use for results that meet or modestly exceed expectations but lack a clear catalyst for re-rating (e.g., in-line guidance, mixed margin signals).
+     - **Low Percentile (0.01–0.25)**: Assign for *material* misses or structural concerns (e.g., guidance cuts, margin compression, competitive share loss) that are not already priced in.
+
+3. **Critical Metrics to Prioritize**:
+   - **Revenue/EBITDA Growth**: Evaluate whether growth is organic or inorganic (e.g., acquisitions, FX tailwinds). Strip out one-time items (e.g., tariff refunds, legal settlements) to assess underlying performance.
+   - **Margins**: Focus on *sustainability* of margin expansion. Watch for cost pressures (e.g., labor, logistics, raw materials) that could reverse in future quarters.
+   - **Guidance**: Treat guidance raises as bullish *only if* they are accompanied by credible bridges (e.g., specific cost savings, demand drivers). Reaffirmations are neutral unless the stock is trading at a premium to guidance.
+   - **Leading Indicators**: Prioritize metrics that predict future performance (e.g., book-to-bill for TTM, MACs for GoodRx, written comps for Lineage) over backward-looking ones (e.g., EPS).
+   - **Market Positioning**: Adjust predictions based on whether the stock is already trading at consensus targets or has recently rerated (e.g., +30% run into the print).
+
+4. **Common Pitfalls to Avoid**:
+   - **Overweighting Headline Beats**: A revenue/EBITDA beat is not inherently bullish if it is driven by inorganic factors (e.g., acquisitions, FX) or if margins are compressing.
+   - **Ignoring Quality of Growth**: Distinguish between *volume-led* growth (bullish) and *price/mix-led* growth (bearish, as it may signal promotional activity).
+   - **Underestimating Competitive Risks**: For companies in competitive markets (e.g., Freshpet, GoodRx), explicitly assess whether growth is coming at the expense of market share or margins.
+   - **Overlooking Macro/Regulatory Risks**: Incorporate macro headwinds (e.g., tariffs, interest rates, geopolitical risks) and regulatory uncertainties (e.g., rate cases for utilities, FDA timelines for biotechs).
+   - **Misjudging Market Sentiment**: If the stock has already rerated significantly (e.g., +30% in a month), a "beat and reaffirm" may not justify further upside.
+
+5. **Rationale Structure**:
+   - **Key Beats/Misses**: Explicitly compare actual results to consensus/guidance for revenue, EBITDA, margins, and guidance.
+   - **Quality of Growth**: Assess whether growth is organic, volume-led, and margin-accretive.
+   - **Forward-Looking Catalysts**: Evaluate guidance changes, new product launches, or strategic initiatives (e.g., buybacks, acquisitions).
+   - **Risks**: Identify structural or macro risks that could derail the narrative (e.g., margin compression, competitive threats, regulatory delays).
+   - **Market Positioning**: Note whether the stock’s recent performance or consensus targets already reflect the upside.
+
+6. **Examples of Corrections**:
+   - **Pinterest (PINS)**: The assistant predicted "up" (0.90) but the stock reacted negatively. The correction would emphasize that *guidance deceleration* (Q3 comps +13–15% vs. Q2 +18%) and *margin compression* (EBITDA margin down 130bps YoY) outweighed the revenue beat.
+   - **Shake Shack (SHAK)**: The assistant predicted "down" (0.15) but the stock rallied. The correction would highlight that *organic growth* (+15.5% revenue, +3.5% comps) and *margin expansion* (19.5% RLM) validated the turnaround narrative, despite the guidance cut to the low end.
+   - **Sysco (SYY)**: The assistant predicted "up" (0.85) but the stock was neutral. The correction would note that while revenue/EBITDA beat, *guidance was only reaffirmed*, and the stock’s recent run had already priced in the base case.
+
+7. **Final Checklist Before Submission**:
+   - Have I accounted for *all* critical metrics from the preview (e.g., MACs for GoodRx, book-to-bill for TTM, SSNOI for Lineage)?
+   - Have I distinguished between *organic* and *inorganic* growth?
+   - Have I evaluated the *sustainability* of margin expansion?
+   - Have I considered *market positioning* (e.g., stock’s recent run, consensus targets)?
+   - Have I addressed *forward-looking risks* (e.g., guidance, competitive threats, macro headwinds)?
+   - Is my rationale *specific* to the company’s business model and not generic (e.g., "revenue beat" without context)?
+
+Follow this structured approach to ensure predictions are evidence-based, calibrated to base rates, and aligned with the nuances of each company’s business model and market context.
