@@ -1,4 +1,4 @@
-# Earnings Return Prediction with Large Language Models
+# Explaining Post-Earnings Returns with Large Language Models
 
 ## Project Overview
 
@@ -7,8 +7,6 @@ Traditional financial models use quantitative indicators, such as earnings surpr
 This project investigates whether Large Language Models can extract economically meaningful information from corporate disclosures and provide incremental explanatory power beyond traditional earnings surprise measures.
 
 This project extends the Explaining Markets baseline with open Mistral models and GEPA prompt optimization in DSPy.
-
-- Automatic prompt optimization is investigated as an alternative to increasing model size.
 
 ## Key findings
 
@@ -22,6 +20,14 @@ This project extends the Explaining Markets baseline with open Mistral models an
    R² versus 13.5% for Gemini (difference +0.1 p.p., CI [−1.4; +1.6]).
 4. **Diminishing returns to model size.** 3B → 8B adds +1.7 p.p. (significant), 8B → 14B +0.6 p.p.
    (CI [−0.6; +1.9], not significant), using a paired bootstrap of R² differences.
+
+### LLM Benchmark Comparison
+
+![R² by model, 2026Q4](results/figures/04_r2_by_model.png)
+
+### GEPA: Temporal Generalization
+
+![GEPA: validation vs test](results/figures/05_gepa_val_vs_test.png)
 
 ### Earnings Surprise Specifications
 
@@ -262,10 +268,7 @@ The project considers several complementary performance measures:
 | ------------------------------ | ---------------------------------------------------- |
 | R²                            | Explanatory power                                    |
 | Incremental R²                | Additional information beyond earnings surprise      |
-| Adjusted R²                   | Explanatory power adjusted for model complexity      |
 | Spearman Correlation           | Ranking performance                                  |
-| MAE                            | Absolute prediction error                            |
-| RMSE                           | Squared-error-based prediction accuracy              |
 | Regression Coefficients        | Direction and magnitude of statistical relationships |
 | Bootstrap Confidence Intervals | Uncertainty in model performance differences         |
 
@@ -296,7 +299,6 @@ earnings_prediction/
 │   ├── extractors.py
 │   ├── preprocessing.py
 │   ├── predictor.py
-│   ├── inference.py
 │   ├── evaluation.py
 │
 ├── results/
@@ -321,30 +323,19 @@ earnings_prediction/
 
 ## Technology Stack
 
-| Category              | Technologies           |
-| --------------------- | ---------------------- |
-| Programming           | Python                 |
-| Data Processing       | Pandas, NumPy, PyArrow |
-| Econometrics          | Statsmodels            |
-| Statistical Analysis  | SciPy, Scikit-learn    |
-| Large Language Models | Mistral AI             |
-| Prompt Optimization   | DSPy, GEPA             |
-| Visualization         | Matplotlib, Seaborn    |
-| Parallel Processing   | ThreadPoolExecutor     |
-| Research Environment  | Jupyter Notebook       |
-| Version Control       | Git, GitHub            |
-| Configuration         | Python-dotenv          |
-
-### Configure Environment Variables
-
-Create a `.env` file in the project root using `.env.example` as a template.
-
-```env
-EM_API_KEY=your_explaining_markets_api_key
-MISTRAL_API_KEY=your_mistral_api_key
-```
-
-API credentials must not be committed to version control.
+| Category            | Tools                                                                                              |
+| ------------------- | -------------------------------------------------------------------------------------------------- |
+| Language            | Python 3.12                                                                                        |
+| Data processing     | pandas, NumPy, PyArrow (Parquet)                                                                   |
+| Econometrics        | statsmodels (OLS with HC3 standard errors)                                                         |
+| LLM programs        | DSPy 3.5 (`ChainOfThought`, signatures, caching)                                                 |
+| Prompt optimization | GEPA via `dspy.GEPA`                                                                             |
+| Language models     | Mistral API (Ministral 3B / 8B / 14B, Mistral Large for reflection), called through DSPy / LiteLLM |
+| Data access         | requests (Explaining Markets API)                                                                  |
+| Visualization       | Matplotlib, seaborn                                                                                |
+| Concurrency         | `concurrent.futures.ThreadPoolExecutor`, tqdm                                                    |
+| Configuration       | python-dotenv                                                                                      |
+| Environment         | Jupyter, VS Code, Git / GitHub                                                                     |
 
 ## Limitations
 
@@ -354,10 +345,8 @@ Several limitations should be considered when interpreting the results.
 - The fourth-quarter evaluation sample was previously examined during baseline model comparison and therefore does not represent a completely untouched holdout dataset.
 - Earnings preview availability differs substantially across quarters.
 - Retrospective textual data may introduce information leakage if information cutoff requirements are not satisfied.
-- The event-level covariance-based optimization metric is an approximation of the original research objective.
 - Event-level bootstrap resampling may not fully account for dependence across companies or earnings announcement dates.
 - API-based inference introduces computational costs and potential reproducibility constraints.
-- Statistical explanatory power does not necessarily translate into profitable trading strategies after transaction costs and execution constraints.
 
 ## Project Status
 
@@ -367,7 +356,7 @@ GEPA prompt optimization and the final comparative evaluation constitute the sub
 
 ## References
 
-- Koijen, R. S. J., and Levy (2026). *Assessing the Benefits of Optimized Agentic AI Systems for Asset Pricing*.
+- Koijen, R. S. J., and Levy (2026). [*Assessing the Benefits of Optimized Agentic AI Systems for Asset Pricing*](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6474601).
 - [Explaining Markets — Baseline Earnings Summary](https://github.com/explaining-markets/baseline-earnings-summary).
 - [Explaining Markets — Historical Archive Examples](https://github.com/explaining-markets/examples).
 - [Explaining Markets — Earnings Previews](https://explainingmarkets.ai/blog/earnings-previews).
