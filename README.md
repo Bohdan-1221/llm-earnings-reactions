@@ -1,7 +1,5 @@
 # Earnings Return Prediction with Large Language Models
 
-The project combines financial econometrics, natural language processing, LLM-based prediction, and reflection-based prompt optimization using historical earnings event data from the Explaining Markets platform.
-
 ## Project Overview
 
 Traditional financial models use quantitative indicators, such as earnings surprise, to explain stock price reactions following corporate earnings announcements. However, earnings releases and earnings calls contain additional qualitative information that may not be fully captured by conventional financial metrics.
