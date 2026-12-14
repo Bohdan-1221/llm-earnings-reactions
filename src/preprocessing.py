@@ -3,7 +3,7 @@ import pandas as pd
 
 from src.config import RAW_DIR, OUTPUT_PATH
 from src.extractors import (
-    as_dict, is_empty, extract_ticker, extract_returns,
+    is_empty, extract_ticker, extract_returns,
     extract_surprise, extract_items, extract_baseline,
 )
 

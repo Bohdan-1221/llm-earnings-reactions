@@ -14,7 +14,6 @@ RAW_DIR = BASE_DIR / "data" / "raw"
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 OUTPUT_PATH = PROCESSED_DIR / "earnings.parquet"
 
-
 if not API_KEY:
     raise ValueError("EM_API_KEY is missing")
 

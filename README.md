@@ -13,7 +13,7 @@ This project extends the Explaining Markets baseline with open Mistral models an
 1. **Pre-release expectations matter more than the model or the prompt.** The paper gives models only
    the call itself. With the organizers' earnings preview in context, the same OpenAI baseline rises
    from 7.2% to 16.1% R² in 2026Q4, the largest single gain in this project.
-2. **GEPA's validation gain does not survive a new quarter.** Selecting the prompt on 2026Q3 and testing
+2. **GEPA's improvement disappears on new data.** Selecting the prompt on 2026Q3 and testing
    on 2026Q4, R² rises from 15.0% to 21.5% on validation but only from 9.8% to 10.0% on the test
    (+0.2 p.p., 95% CI [−1.2; +1.6]). The paper evaluates within a single quarter.
 3. **An open 14B model matches the organizers' Gemini baseline.** ministral-14b reaches 13.6% combined

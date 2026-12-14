@@ -1,7 +1,6 @@
 import requests
 from src.config import API_KEY, BASE_URL
 
-
 class APIClient:
 
     def __init__(self):
